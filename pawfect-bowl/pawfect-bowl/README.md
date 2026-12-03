@@ -2,20 +2,13 @@
 
 **A product concept and working prototype.** Not a launched business. All prices are sample prices for demo purposes, and no real orders or payments are processed.
 
-**Created by:** Lavanya N ([GitHub](https://github.com/LavanyaNagaraju) · [LinkedIn](http://www.linkedin.com/in/lavanya-n-9428601b2)) and Anu Aradhya ([GitHub or LinkedIn link])
-
-**Landing page:** https://pawwfectbowl.netlify.app/ · **Demo video:** [add link]
-
-![Home](docs/home.png)
-![Meals](docs/meals.png)
-![Build a Meal](docs/build-a-meal.png)
-![Cart](docs/cart.png)
+**Created by:** Lavanya N and Anu Aradhya
 
 ---
 
 ## 1. Problem (hypothesis)
 
-Urban pet parents in India may distrust the ingredients in kibble, and DIY fresh feeding is hard (what to feed, and how much). This is an assumption we have not validated yet. See the validation plan in section 8.
+Many urban dog owners in India want to feed their dogs fresh, wholesome meals, but find it hard to know exactly what goes into the bowl, how much to feed and what it costs. Pawfect Bowl explores a simple way to choose a fresh meal for your dog, with every ingredient and price visible up front. This is an assumption we have not validated yet. See the validation plan in section 8.
 
 ## 2. Target user and job to be done
 
@@ -121,7 +114,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000. In GitHub Codespaces, open the **Ports** tab and click the globe icon next to port 3000. The link only works while the Codespace is running.
+Then open `localhost:3000` in your browser. In GitHub Codespaces, open the **Ports** tab and click the globe icon next to port 3000. It only works while the Codespace is running.
 
 ## Tech
 
