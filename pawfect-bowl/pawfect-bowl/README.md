@@ -115,11 +115,3 @@ npm start
 ```
 
 Then open `localhost:3000` in your browser. In GitHub Codespaces, open the **Ports** tab and click the globe icon next to port 3000. It only works while the Codespace is running.
-
-## Tech
-
-[Confirm each item against `package.json` and `server.js`.] Node.js with Express, a SQLite database file (`pawfect.db`, with `schema.sql`), and a front end in the `public` folder. AI tools (ChatGPT, Bolt AI) helped plan the structure, draft copy and generate parts of the code. [Say exactly what Lavanya and Anu wrote versus what AI generated.]
-
-## What we learned
-
-[1–2 lines.]
