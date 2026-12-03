@@ -12,7 +12,11 @@ A concept for a fresh dog-food service in India that calculates the right portio
 
 ## 1. Problem (hypothesis)
 
-Urban pet parents in India may distrust the ingredients in kibble, and DIY fresh feeding is hard (what to feed, how much). The likely result is guilt, guesswork and overfeeding.
+Busy urban pet parents often want to provide their dogs with fresh, nutritious, home-style meals. However, demanding work schedules and daily responsibilities leave them with limited time to prepare fresh meals consistently.
+
+As a result, they often rely on convenient packaged food or struggle to maintain a regular fresh-food routine for their pets.
+
+Opportunity: Provide ready-to-serve, fresh, and appropriately portioned meals tailored to each dog's needs, making healthy feeding convenient for busy pet parents.
 
 *This is an assumption from my own observation and has not been validated yet. See the validation plan in section 10.*
 
