@@ -8,13 +8,25 @@
 
 ## 1. Problem (hypothesis)
 
-Many urban dog owners in India want to feed their dogs fresh, wholesome meals, but find it hard to know exactly what goes into the bowl, how much to feed and what it costs. Pawfect Bowl explores a simple way to choose a fresh meal for your dog, with every ingredient and price visible up front. This is an assumption we have not validated yet. See the validation plan in section 8.
+Many urban dog owners in India want to provide fresh meals for their dogs but may struggle with three things:
+- Understanding the ingredients in commercially available food.
+- Determining appropriate food portions for their dogs.
+- Finding convenient and affordable fresh-food options.
+Pawfect Bowl explores whether a personalised meal experience with visible ingredients, clear pricing and portion recommendations can make feeding decisions easier.
+
+This is an initial problem hypothesis that requires validation through customer interviews and market research.
 
 ## 2. Target user and job to be done
 
-**Persona (hypothetical):** Ananya, 29, Bengaluru, works in tech. She treats her Labrador as family and spends about ₹3–5k a month on food.
+**Hypothetical Target Persona:** Ananya, 29, Bengaluru, works in tech. She treats her Labrador as family and spends about ₹3–5k a month on food.
 
 **Job to be done:** "When I'm busy, help me feed my dog something fresh and right-sized so I feel confident I'm being a good pet parent."
+
+**Pain points:**
+- Doesn't always have time to prepare fresh meals.
+- Finds it difficult to determine appropriate portions.
+- Wants to understand ingredients before purchasing.
+- Wants predictable monthly food expenses.
 
 ## 3. What the prototype does
 
@@ -59,6 +71,8 @@ Each card offers **Quick Select** (add the bowl as shown) and **Customize** (ope
 | Size-based pricing (Small −₹80, Large +₹80) | A simple way to right-size the meal and the price | A rough proxy for real portion needs |
 | Quick Select next to Customize | Serves repeat or busy users who don't want to build a meal | Two paths to maintain |
 
+**Product rationale:** These decisions were made to keep the initial prototype simple, demonstrate the core meal discovery and customisation experience, and reduce friction in the customer journey. Some decisions, particularly size-based pricing and the absence of dog profiling, are temporary simplifications rather than the intended final product experience.
+
 ## 5. What is not built yet (planned)
 
 - Dog profile (breed, age, weight, activity) and **calorie-based portions**, which is the main differentiator in our concept
@@ -87,20 +101,35 @@ Scores are our own estimates, not measured data. Payments score highest, but we 
 ## 7. Planned metrics
 
 - **North Star:** weekly delivered bowls per active dog
-- **Funnel:** Home → Build a Meal → Add to Cart → Checkout → Order
-- **Guardrails:** refund rate, on-time delivery, allergy-related complaints
+- **Funnel:** Home → Build a Meal → Add to Cart → Checkout → Order Confirmation
+- **Guardrails:**
+  
+  - **Refund rate:** Percentage of orders refunded.
+  
+  - **On-time delivery:** Percentage of orders delivered within the promised delivery window.
+  
+  - **Allergy-related complaints:** Number or rate of complaints associated with allergens or food reactions.
 - **Business:** average order value, repeat rate, CAC payback
 
 ## 8. Validation plan (next step)
 
-1. Interview 10–15 dog owners about how they feed today and what they distrust.
-2. Run a short survey (target 50+ responses) on interest and willingness to pay.
-3. Launch a landing page with a waitlist and measure sign-ups.
-4. Run a small pilot with 5–10 dogs before building operations.
+| Experiment | What you want to learn |
+|---|---|
+| Interview 10–15 dog owners | Understand current feeding habits, food preferences, spending, and problems with existing dog-food options |
+| Survey 50+ dog owners | Identify demand for fresh dog meals, preferred proteins, pricing expectations, and purchase frequency |
+| Landing page with a waitlist | Measure initial interest in Pawfect Bowl and understand how many visitors are willing to share their details for future updates |
+| Prototype usability testing with 5–10 dog owners | Evaluate whether users can discover meals, customise a bowl, understand pricing, and complete the checkout flow without confusion |
+| Small pilot with 5–10 dogs | Assess customer satisfaction, meal acceptance, delivery experience, and operational feasibility before considering a wider launch |
 
 ## 9. Risks
 
-Pet-nutrition claims (regulatory and medical), cold-chain logistics, allergy safety and customer acquisition cost in a niche market.
+| Experiment | What you want to learn |
+|---|---|
+| Interview 10–15 dog owners | Understand current feeding habits, food preferences, spending, and problems with existing dog-food options |
+| Survey 50+ dog owners | Identify demand for fresh dog meals, preferred proteins, pricing expectations, and purchase frequency |
+| Landing page with a waitlist | Measure initial interest in Pawfect Bowl and understand how many visitors are willing to share their details for future updates |
+| Prototype usability testing with 5–10 dog owners | Evaluate whether users can discover meals, customise a bowl, understand pricing, and complete the checkout flow without confusion |
+| Small pilot with 5–10 dogs | Assess customer satisfaction, meal acceptance, delivery experience, and operational feasibility before considering a wider launch |
 
 ---
 
