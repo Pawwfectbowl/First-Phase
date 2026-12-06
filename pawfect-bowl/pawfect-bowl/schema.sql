@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS add_ons(id INTEGER PRIMARY KEY, name TEXT UNIQUE, pri
 CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id),
   dog_id INTEGER REFERENCES dogs(id), meal_id INTEGER REFERENCES meals(id), base TEXT,
   plan_days INTEGER, meals_per_day INTEGER, grams_per_meal INTEGER, subtotal INTEGER, discount INTEGER,
-  total INTEGER, payment_status TEXT DEFAULT 'test_paid', address TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+  total INTEGER, payment_status TEXT DEFAULT 'not_processed', address TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS order_add_ons(order_id INTEGER REFERENCES orders(id), add_on_id INTEGER REFERENCES add_ons(id), PRIMARY KEY(order_id, add_on_id));
 CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, session_id TEXT, name TEXT, props TEXT, ts TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS idx_events_name ON events(name);
