@@ -1,6 +1,190 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PM Dashboard</title>
-<style>body{font-family:system-ui;max-width:640px;margin:20px auto;padding:0 16px}.k{display:inline-block;margin:8px 16px 8px 0}.k b{font-size:26px;display:block}.bar{background:#e07a2f;color:#fff;padding:6px;margin:6px 0;border-radius:6px;white-space:nowrap}</style></head>
-<body><h2>📊 Funnel & KPIs</h2><div id="o"></div><script>
-fetch('/api/metrics').then(r=>r.json()).then(m=>{const mx=Math.max(1,m.funnel[0].sessions);
-o.innerHTML=`<div class="k"><b>${m.orders}</b>Orders</div><div class="k"><b>₹${m.aov}</b>AOV</div><div class="k"><b>₹${m.gmv}</b>GMV</div><div class="k"><b>${Math.round(m.avg_plan)}d</b>Avg plan</div>`+
-m.funnel.map(f=>`<div class="bar" style="width:${Math.max(18,100*f.sessions/mx)}%">${f.step}: ${f.sessions} (${f.conv_from_prev}%)</div>`).join('')})</script></body></html>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PM Dashboard - Pawfect Bowl</title>
+
+  <style>
+    body {
+      font-family: system-ui;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 0 16px;
+      color: #2b2118;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0 30px;
+    }
+
+    .k {
+      background: #fff8f0;
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .k b {
+      font-size: 26px;
+      display: block;
+    }
+
+    .funnel-step {
+      margin: 18px 0;
+    }
+
+    .step-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .track {
+      background: #eee;
+      height: 14px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bar {
+      background: #e07a2f;
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.3s;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #777;
+    }
+
+    .summary {
+      background: #fff8f0;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 25px;
+    }
+
+    .error {
+      color: #b42318;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>📊 Pawfect Bowl - Funnel & KPIs</h2>
+
+  <div id="o">Loading analytics...</div>
+
+  <script>
+    fetch('/api/metrics')
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Unable to load analytics');
+        }
+        return response.json();
+      })
+      .then(m => {
+
+        const funnel = m.funnel || [];
+        const maxSessions = Math.max(
+          1,
+          funnel[0]?.sessions || 0
+        );
+
+        const overallConversion = maxSessions > 0
+          ? (100 * (funnel.at(-1)?.sessions || 0) /
+              maxSessions).toFixed(1)
+          : '0.0';
+
+        const kpis = `
+          <div class="kpis">
+            <div class="k">
+              <b>${m.orders}</b>
+              Orders
+            </div>
+
+            <div class="k">
+              <b>₹${m.aov}</b>
+              AOV
+            </div>
+
+            <div class="k">
+              <b>₹${m.gmv}</b>
+              GMV
+            </div>
+
+            <div class="k">
+              <b>${Math.round(m.avg_plan)}d</b>
+              Avg Plan
+            </div>
+          </div>
+        `;
+
+        const funnelHTML = funnel.map((f, i) => {
+
+          const width = 100 * f.sessions / maxSessions;
+
+          return `
+            <div class="funnel-step">
+
+              <div class="step-info">
+                <strong>${i + 1}. ${f.step}</strong>
+                <strong>${f.sessions} sessions</strong>
+              </div>
+
+              <div class="track">
+                <div class="bar"
+                     style="width:${width}%">
+                </div>
+              </div>
+
+              <div class="details">
+                <span>
+                  Conversion: ${f.conv_from_prev}%
+                </span>
+
+                <span>
+                  Drop-off: ${f.drop_off}%
+                </span>
+              </div>
+
+            </div>
+          `;
+        }).join('');
+
+        const summary = `
+          <div class="summary">
+            <strong>Overall Conversion Rate</strong>
+            <h2>${overallConversion}%</h2>
+            <small>
+              Orders placed / Home visits
+            </small>
+          </div>
+        `;
+
+        document.getElementById('o').innerHTML =
+          kpis +
+          '<h3>Sequential Conversion Funnel</h3>' +
+          '<p>Each stage includes sessions that completed all preceding stages in order.</p>' +
+          funnelHTML +
+          summary;
+      })
+      .catch(error => {
+        document.getElementById('o').innerHTML =
+          `<p class="error">${error.message}</p>`;
+      });
+  </script>
+
+</body>
+</html>
