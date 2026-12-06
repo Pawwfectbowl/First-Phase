@@ -1,5 +1,14 @@
 const express = require('express'), Database = require('better-sqlite3'), fs = require('fs');
-const db = new Database('pawfect.db'); db.exec(fs.readFileSync(__dirname + '/schema.sql', 'utf8'));
+
+const db = new Database('pawfect.db');
+
+// Enable SQLite foreign-key enforcement
+db.pragma('foreign_keys = ON');
+
+console.log(db.pragma('foreign_keys', { simple: true }));
+
+// Execute database schema
+db.exec(fs.readFileSync(__dirname + '/schema.sql', 'utf8'));
 const app = express(); app.use(express.json()); app.use(express.static('public'));
 const BASES = ['Rice', 'Millet', 'Sweet potato'], DISCOUNT = { 7: 0, 14: 5, 30: 10 };
 const ACT = { low: 1.2, normal: 1.6, high: 2.0 };
