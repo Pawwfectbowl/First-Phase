@@ -107,195 +107,525 @@ td{padding:4px 0}
 </head>
 
 <body>
+
 <main id="app"></main>
 
 <script>
-const sid=Math.random().toString(36).slice(2),
-S={step:0,dog:{activity:'normal'},addOns:[],plan:7,base:'Rice'};
+
+const sid =
+  sessionStorage.getItem('pawfect_session_id') ||
+  (crypto.randomUUID
+    ? crypto.randomUUID()
+    : Math.random().toString(36).slice(2));
+
+sessionStorage.setItem('pawfect_session_id', sid);
+
+
+const S = {
+  step: 0,
+  dog: {activity: 'normal'},
+  addOns: [],
+  plan: 7,
+  base: 'Rice'
+};
+
 let C;
 
-const track=(name,props)=>fetch('/api/events',{
-  method:'POST',
-  headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({session_id:sid,name,props})
-});
+const track = async (name, props = {}) => {
 
-const api=(u,b)=>fetch(u,b&&{
-  method:'POST',
-  headers:{'Content-Type':'application/json'},
-  body:JSON.stringify(b)
-}).then(r=>r.json());
+  try {
 
-const $=h=>document.getElementById('app').innerHTML=h,
-inr=n=>'₹'+n.toLocaleString('en-IN');
+    const response = await fetch('/api/events', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        session_id: sid,
+        name,
+        props
+      })
+    });
 
-async function init(){
-  C=await api('/api/catalog');
-  track('view_home');
-  go(0);
+    if (!response.ok) {
+      console.error('Event tracking failed:', name);
+    }
+
+  } catch (error) {
+
+    console.error('Analytics error:', error);
+
+  }
+};
+
+async function chooseMeal(id) {
+
+  S.meal = id;
+
+  await track('meal_selected', {
+    meal: id
+  });
+
+  go(2);
 }
 
-async function go(n){
-  S.step=n;
 
-  const names=['Welcome','Your dog','Pick a meal','Customise','Checkout','Done'];
-  const head=`<h2>🐾 Pawfect Bowl</h2><p class="steps">Step ${n+1}/6 · ${names[n]}</p>`;
+async function startCheckout() {
 
-  if(n==0)
-    $(head+`<div class="card">
-      <div class="big">Fresh meals. Happier bowls.</div>
-      <p>Sized to your dog's calories. From ₹249/meal.</p>
-      <button onclick="go(1)">Build my dog's meal</button>
-    </div>`);
+  await track('checkout_started');
 
-  if(n==1)
-    $(head+`<div class="card">
-      <label>Dog's name</label>
-      <input id="dn" value="${S.dog.name||''}">
-      <label>Weight (kg)</label>
-      <input id="dw" type="number" value="${S.dog.weight_kg||''}">
-      <label>Activity</label>
-      <select id="da">
-        <option value="low">Low</option>
-        <option value="normal" selected>Normal</option>
-        <option value="high">High</option>
-      </select>
-      <label>Allergies (optional)</label>
-      <input id="dl">
-      <button onclick="saveDog()">Continue</button>
-      <p id="err" style="color:#d33"></p>
-    </div>`);
+  go(4);
+}
 
-  if(n==2)
-    $(head+
-      `<p>${S.dog.name} needs ~<b>${S.kcal} kcal/day</b>.</p>
+const api = (u, b) =>
+  fetch(u, b && {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(b)
+  }).then(r => r.json());
+
+
+const $ = h =>
+  document.getElementById('app').innerHTML = h;
+
+
+const inr = n =>
+  '₹' + n.toLocaleString('en-IN');
+
+async function init() {
+
+  C = await api('/api/catalog');
+
+  await track('view_home');
+
+  go(0);
+
+}
+
+async function go(n) {
+
+  S.step = n;
+
+  const names = [
+    'Welcome',
+    'Your dog',
+    'Pick a meal',
+    'Customise',
+    'Checkout',
+    'Done'
+  ];
+
+  const head = `
+    <h2>🐾 Pawfect Bowl</h2>
+    <p class="steps">
+      Step ${n+1}/6 · ${names[n]}
+    </p>
+  `;
+
+
+  if(n === 0)
+
+    $(head + `
+      <div class="card">
+
+        <div class="big">
+          Fresh meals. Happier bowls.
+        </div>
+
+        <p>
+          Sized to your dog's calories.
+          From ₹249/meal.
+        </p>
+
+        <button onclick="go(1)">
+          Build my dog's meal
+        </button>
+
+      </div>
+    `);
+
+
+  if(n === 1)
+
+    $(head + `
+      <div class="card">
+
+        <label>Dog's name</label>
+
+        <input
+          id="dn"
+          value="${S.dog.name || ''}"
+        >
+
+        <label>Weight (kg)</label>
+
+        <input
+          id="dw"
+          type="number"
+          value="${S.dog.weight_kg || ''}"
+        >
+
+        <label>Activity</label>
+
+        <select id="da">
+
+          <option value="low"
+            ${S.dog.activity === 'low' ? 'selected' : ''}>
+            Low
+          </option>
+
+          <option value="normal"
+            ${S.dog.activity === 'normal' ? 'selected' : ''}>
+            Normal
+          </option>
+
+          <option value="high"
+            ${S.dog.activity === 'high' ? 'selected' : ''}>
+            High
+          </option>
+
+        </select>
+
+        <label>Allergies (optional)</label>
+
+        <input
+          id="dl"
+          value="${S.dog.allergies || ''}"
+        >
+
+        <button onclick="saveDog()">
+          Continue
+        </button>
+
+        <p id="err" style="color:#d33"></p>
+
+      </div>
+    `);
+
+
+  if(n === 2)
+
+    $(head +
+
+      `<p>
+        ${S.dog.name} needs ~
+        <b>${S.kcal} kcal/day</b>.
+      </p>
+
       <p class="disclaimer">
         Disclaimer: This calorie estimate is for informational purposes only.
         It is not veterinary or medical advice. Every dog's nutritional needs
         are different. Please consult a qualified veterinarian before making
         dietary changes.
-      </p>`+
-      C.meals.map(m=>`<label class="opt ${S.meal==m.id?'sel':''}"
-        onclick="S.meal=${m.id};track('meal_selected',{meal:${m.id}});go(2)">
-        <b>${m.name}</b> · ${inr(m.price_per_meal)}/meal<br>
-        <small>${m.ingredients}</small>
-      </label>`).join('')+
-      `<button onclick="S.meal?go(3):alert('Pick a meal')">Next</button>`);
+      </p>`
 
-  if(n==3){
-    const q=await quote();
+      +
 
-    $(head+`<div class="card">
-      <b>Base</b>
-      <select onchange="S.base=this.value">
-        ${C.bases.map(b=>`<option ${S.base==b?'selected':''}>${b}</option>`).join('')}
-      </select>
+      C.meals.map(m => `
+        <label
+          class="opt ${S.meal == m.id ? 'sel' : ''}"
+          onclick="chooseMeal(${m.id})"
+        >
 
-      <b>Add-ons</b>
-      ${C.addOns.map(a=>`<label class="opt ${S.addOns.includes(a.id)?'sel':''}"
-        onclick="tog(${a.id})">${a.name} +${inr(a.price)}</label>`).join('')}
+          <b>${m.name}</b>
+          · ${inr(m.price_per_meal)}/meal
 
-      <b>Plan</b>
-      <select onchange="S.plan=+this.value;go(3)">
-        ${Object.entries(C.plans).map(([d,p])=>
-          `<option value="${d}" ${S.plan==d?'selected':''}>
-            ${d} days${p?` (save ${p}%)`:''}
-          </option>`).join('')}
-      </select>
+          <br>
 
-      <table>
-        <tr><td>Portion</td><td align=right>${q.gramsPerMeal} g × 2/day</td></tr>
-        <tr><td>Subtotal</td><td align=right>${inr(q.subtotal)}</td></tr>
-        <tr><td>Discount</td><td align=right>-${inr(q.discount)}</td></tr>
-        <tr><td><b>Total</b></td><td align=right><b>${inr(q.total)}</b></td></tr>
-      </table>
+          <small>${m.ingredients}</small>
 
-      <button onclick="track('checkout_started');go(4)">Checkout</button>
-    </div>`);
+        </label>
+      `).join('')
+
+      +
+
+      `<button onclick="S.meal ? go(3) : alert('Pick a meal')">
+        Next
+      </button>`
+    );
+
+
+  if(n === 3) {
+
+    const q = await quote();
+
+    $(head + `
+
+      <div class="card">
+
+        <b>Base</b>
+
+        <select onchange="S.base=this.value">
+
+          ${C.bases.map(b => `
+            <option ${S.base == b ? 'selected' : ''}>
+              ${b}
+            </option>
+          `).join('')}
+
+        </select>
+
+
+        <b>Add-ons</b>
+
+        ${C.addOns.map(a => `
+          <label
+            class="opt ${S.addOns.includes(a.id) ? 'sel' : ''}"
+            onclick="tog(${a.id})"
+          >
+            ${a.name} +${inr(a.price)}
+          </label>
+        `).join('')}
+
+
+        <b>Plan</b>
+
+        <select onchange="S.plan=+this.value;go(3)">
+
+          ${Object.entries(C.plans).map(([d,p]) => `
+            <option
+              value="${d}"
+              ${S.plan == d ? 'selected' : ''}
+            >
+              ${d} days${p ? ` (save ${p}%)` : ''}
+            </option>
+          `).join('')}
+
+        </select>
+
+
+        <table>
+
+          <tr>
+            <td>Portion</td>
+            <td align="right">
+              ${q.gramsPerMeal} g × 2/day
+            </td>
+          </tr>
+
+          <tr>
+            <td>Subtotal</td>
+            <td align="right">
+              ${inr(q.subtotal)}
+            </td>
+          </tr>
+
+          <tr>
+            <td>Discount</td>
+            <td align="right">
+              -${inr(q.discount)}
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>Total</b></td>
+            <td align="right">
+              <b>${inr(q.total)}</b>
+            </td>
+          </tr>
+
+        </table>
+
+
+        <button onclick="startCheckout()">
+          Checkout
+        </button>
+
+      </div>
+
+    `);
+
   }
 
-  if(n==4)
-    $(head+`<div class="card">
-      <label>Your name</label>
-      <input id="cn">
-      <label>Phone</label>
-      <input id="cp">
-      <label>Delivery address</label>
-      <input id="ca">
-      <button onclick="pay()">Pay (test mode)</button>
-      <p id="err" style="color:#d33"></p>
-    </div>`);
 
-  if(n==5)track_order();
+  if(n === 4)
+
+    $(head + `
+
+      <div class="card">
+
+        <label>Your name</label>
+        <input id="cn">
+
+        <label>Phone</label>
+        <input id="cp">
+
+        <label>Delivery address</label>
+        <input id="ca">
+
+        <button onclick="pay()">
+          Pay (test mode)
+        </button>
+
+        <p id="err" style="color:#d33"></p>
+
+      </div>
+
+    `);
+
+
+  if(n === 5) {
+
+    await track_order();
+
+  }
+
 }
 
-const tog=id=>{
-  S.addOns=S.addOns.includes(id)
-    ?S.addOns.filter(x=>x!=id)
-    :[...S.addOns,id];
+const tog = id => {
+
+  S.addOns = S.addOns.includes(id)
+    ? S.addOns.filter(x => x != id)
+    : [...S.addOns, id];
+
   go(3);
+
 };
 
-const quote=()=>api('/api/quote',{
-  mealId:S.meal,
-  addOnIds:S.addOns,
-  planDays:S.plan,
-  kcal:S.kcal
+const quote = () => api('/api/quote', {
+
+  mealId: S.meal,
+  addOnIds: S.addOns,
+  planDays: S.plan,
+  kcal: S.kcal
+
 });
 
-async function saveDog(){
-  const d={
-    name:dn.value.trim(),
-    weight_kg:+dw.value,
-    activity:da.value,
-    allergies:dl.value
+async function saveDog() {
+
+  const d = {
+
+    name: document.getElementById('dn').value.trim(),
+
+    weight_kg: +document.getElementById('dw').value,
+
+    activity: document.getElementById('da').value,
+
+    allergies: document.getElementById('dl').value
+
   };
 
-  const r=await api('/api/recommend',d);
 
-  if(r.error||!d.name)
-    return err.textContent=r.error||'Enter dog name';
+  const r = await api('/api/recommend', d);
 
-  S.dog=d;
-  S.kcal=r.daily_kcal;
 
-  track('dog_profile_done');
+  if(r.error || !d.name) {
+
+    document.getElementById('err').textContent =
+      r.error || 'Enter dog name';
+
+    return;
+
+  }
+
+
+  S.dog = d;
+
+  S.kcal = r.daily_kcal;
+
+
+  await track('dog_profile_done');
+
+
   go(2);
+
 }
 
-async function pay(){
-  const r=await api('/api/orders',{
-    customer:{name:cn.value,phone:cp.value},
-    dog:S.dog,
-    mealId:S.meal,
-    base:S.base,
-    addOnIds:S.addOns,
-    planDays:S.plan,
-    address:ca.value
+async function pay() {
+
+  const r = await api('/api/orders', {
+
+    customer: {
+      name: document.getElementById('cn').value,
+      phone: document.getElementById('cp').value
+    },
+
+    dog: S.dog,
+
+    mealId: S.meal,
+
+    base: S.base,
+
+    addOnIds: S.addOns,
+
+    planDays: S.plan,
+
+    address: document.getElementById('ca').value
+
   });
 
-  if(r.error)return err.textContent=r.error;
 
-  S.order=r.orderId;
-  track('order_placed',{total:r.total});
+  if(r.error) {
+
+    document.getElementById('err').textContent =
+      r.error;
+
+    return;
+
+  }
+
+
+  S.order = r.orderId;
+
+  await track('order_placed', {
+    total: r.total
+  });
+
+
   go(5);
+
 }
 
-async function track_order(){
-  const o=await api('/api/orders/'+S.order);
 
-  $(`<h2>🎉 Order #${o.id} confirmed</h2>
+async function track_order() {
+
+  const o = await api('/api/orders/' + S.order);
+
+
+  $(`
+
+    <h2>🎉 Order #${o.id} confirmed</h2>
+
     <div class="card">
-      <div class="big">${o.status}</div>
-      <p>${o.meal} for ${o.dog} · ${o.plan_days} days · ${inr(o.total)}</p>
-      <small>Demo: status advances over a few minutes.</small>
+
+      <div class="big">
+        ${o.status}
+      </div>
+
+      <p>
+        ${o.meal} for ${o.dog}
+        · ${o.plan_days} days
+        · ${inr(o.total)}
+      </p>
+
+      <small>
+        Demo: status advances over a few minutes.
+      </small>
+
       <br><br>
-      <button onclick="track_order()">Refresh status</button>
+
+      <button onclick="track_order()">
+        Refresh status
+      </button>
+
     </div>
-    <p><a href="/metrics.html">PM dashboard →</a></p>`);
+
+    <p>
+      <a href="/metrics.html">
+        PM dashboard →
+      </a>
+    </p>
+
+  `);
+
 }
+
 
 init();
+
 </script>
+
 </body>
 </html>
